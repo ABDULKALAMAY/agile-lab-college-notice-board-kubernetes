@@ -1,0 +1,31 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: college-notice-board
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: college-notice-board
+  template:
+    metadata:
+      labels:
+        app: college-notice-board
+    spec:
+      containers:
+      - name: college-notice-board
+        image: nginx:1.28-alpine
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: college-notice-board-service
+spec:
+  type: ClusterIP
+  selector:
+    app: college-notice-board
+  ports:
+  - port: 80
+    targetPort: 80
